@@ -3,6 +3,12 @@ import QtQuick
 import qs
 
 Pill {
+    id: root
+
+    // Four to start with; once the last one shown is in use, two more appear, up to nine.
+    readonly property int highest: Math.max(0, ...Hyprland.workspaces.values.map(ws => ws.id))
+    readonly property int count: highest < 4 ? 4 : Math.min(9, (Math.floor(highest / 2) + 1) * 2)
+
     implicitWidth: row.width + 8
 
     Row {
@@ -11,7 +17,7 @@ Pill {
         spacing: 4
 
         Repeater {
-            model: 9
+            model: root.count
 
             Rectangle {
                 id: button
