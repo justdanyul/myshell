@@ -56,6 +56,23 @@ Singleton {
         Quickshell.execDetached([terminal, "--working-directory=" + cwd, "-e", claude, "--resume", id]);
     }
 
+    // Claude Desktop runs its sessions with its own bundled copy of the CLI.
+    function inDesktop(session) {
+        return (procs[session.pid]?.args ?? "").includes("/.config/Claude/claude-code/");
+    }
+
+    // Opens a session in Claude Desktop through its claude:// links ("continue" or
+    // "needs-input"). The link wants the app's own id for the chat, which is the name of
+    // the app's session file that records this CLI session id; without a match the app
+    // is just brought forward.
+    function openInDesktop(session, verb) {
+        Quickshell.execDetached(["sh", "-c", `
+            f=$(grep -l -E "\"cliSessionId\": *\"$1\"" "$HOME"/.config/Claude/claude-code-sessions/*/*/local_*.json 2>/dev/null | head -n 1)
+            [ -n "$f" ] && exec claude-desktop "claude://code/$2?session=$(basename "$f" .json)"
+            exec claude-desktop
+        `, "sh", session.sessionId, verb]);
+    }
+
     function duration(seconds) {
         return seconds < 60 ? Math.max(0, Math.round(seconds)) + " s"
             : seconds < 3600 ? Math.round(seconds / 60) + " min"
@@ -96,7 +113,7 @@ Singleton {
         for (const session of sessions) {
             if (session.status === "waiting" && !jobs.some(j => j.sessionId === session.sessionId))
                 out.push({
-                    key: "w" + session.sessionId, job: null, name: session.name || tilde(session.cwd), kind: "waiting",
+                    key: "w" + session.sessionId, job: null, session: session, name: session.name || tilde(session.cwd), kind: "waiting",
                     at: waitingSince[session.sessionId] ?? now, title: "Waiting: " + (session.waitingFor || "needs you")
                 });
         }

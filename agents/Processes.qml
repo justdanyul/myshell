@@ -272,6 +272,14 @@ ColumnLayout {
                 }
             }
 
+            Btn {
+                Layout.fillWidth: true
+                visible: !!card.r?.session && card.r.depth === 0 && Agents.inDesktop(card.r.session)
+                text: "Open in Claude"
+                look: "primary"
+                onClicked: Agents.openInDesktop(card.r.session, card.r.session.status === "waiting" ? "needs-input" : "continue")
+            }
+
             Field {
                 Layout.fillWidth: true
                 visible: card.job !== null && root.composing

@@ -188,6 +188,14 @@ Rectangle {
                 }
             }
 
+            Btn {
+                Layout.fillWidth: true
+                visible: root.item.kind === "waiting" && Agents.inDesktop(root.item.session)
+                text: "Open in Claude"
+                look: "primary"
+                onClicked: Agents.openInDesktop(root.item.session, "needs-input")
+            }
+
             Field {
                 Layout.fillWidth: true
                 visible: root.item.kind === "ask" || root.item.kind === "done"
