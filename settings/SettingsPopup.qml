@@ -8,6 +8,7 @@ PanelWindow {
     id: root
 
     signal closeRequested
+    property bool powerOpen: false
 
     function tempLook(value) {
         return value >= Theme.hotAt ? { note: "Hot", line: Theme.hot, noteColor: Theme.hotText, tile: Theme.hotSurface }
@@ -29,7 +30,11 @@ PanelWindow {
     implicitHeight: column.implicitHeight + 2 * Theme.settingsPadding
     color: "transparent"
 
-    onVisibleChanged: if (visible) Controls.refresh()
+    onVisibleChanged: {
+        powerOpen = false;
+        if (visible)
+            Controls.refresh();
+    }
 
     SystemClock {
         id: clock
@@ -49,6 +54,8 @@ PanelWindow {
         spacing: Theme.settingsGap
 
         RowLayout {
+            spacing: Theme.settingsTileGap
+
             Column {
                 Layout.fillWidth: true
                 spacing: 6
@@ -69,29 +76,26 @@ PanelWindow {
                 }
             }
 
-            Rectangle {
-                implicitWidth: Theme.settingsButtonSize
-                implicitHeight: Theme.settingsButtonSize
-                radius: height / 2
-                color: Theme.surfaceRaised
-
-                Icon {
-                    anchors.centerIn: parent
-                    width: 20
-                    height: 20
-                    // Screenshot: four corners; the design's centre circle is written as arcs.
-                    path: "M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M9.5 12a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0"
-                }
-
-                MouseArea {
-                    anchors.fill: parent
-                    onClicked: {
-                        root.closeRequested();
-                        // Select a region; the image goes to the clipboard.
-                        Quickshell.execDetached(["sh", "-c", "slurp | grim -g - - | wl-copy --type image/png"]);
-                    }
+            RoundButton {
+                // Screenshot: four corners; the design's centre circle is written as arcs.
+                icon: "M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M9.5 12a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0"
+                onClicked: {
+                    root.closeRequested();
+                    // Select a region; the image goes to the clipboard.
+                    Quickshell.execDetached(["sh", "-c", "slurp | grim -g - - | wl-copy --type image/png"]);
                 }
             }
+
+            RoundButton {
+                icon: "M12 3v8M6.5 7a8 8 0 1 0 11 0"
+                active: root.powerOpen
+                onClicked: root.powerOpen = !root.powerOpen
+            }
+        }
+
+        PowerMenu {
+            visible: root.powerOpen
+            onChosen: root.closeRequested()
         }
 
         GridLayout {
