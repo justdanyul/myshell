@@ -2,7 +2,8 @@ import QtQuick
 import QtQuick.Layouts
 import qs
 
-// One thing waiting for the user: a permission request, a question, or a finished job.
+// One thing waiting for the user: a permission request, a question, a finished job,
+// or a session of another app that is stuck on a prompt.
 Rectangle {
     id: root
 
@@ -19,7 +20,8 @@ Rectangle {
         perm: { mark: "!", color: Theme.pink },
         ask: { mark: "?", color: Theme.orange },
         done: { mark: "✓", color: Theme.green },
-        failed: { mark: "×", color: Theme.hot }
+        failed: { mark: "×", color: Theme.hot },
+        waiting: { mark: "…", color: Theme.pink }
     })[item.kind]
 
     signal toggled
@@ -82,7 +84,7 @@ Rectangle {
                 }
 
                 T {
-                    text: root.job.name
+                    text: root.item.name
                     color: Theme.muted
                 }
             }
@@ -114,7 +116,8 @@ Rectangle {
                 visible: text !== ""
                 text: root.item.kind === "perm" ? (root.input.description ?? "")
                     : root.item.kind === "ask" ? (root.question?.question ?? "")
-                    : root.job.result
+                    : root.item.kind === "waiting" ? "Answer it in the app that started this session. The shell can see that it is waiting, but not what it asks."
+                    : (root.job?.result ?? "")
                 wrapMode: Text.Wrap
                 maximumLineCount: 8
                 elide: Text.ElideRight
@@ -172,7 +175,7 @@ Rectangle {
 
                 Btn {
                     Layout.fillWidth: true
-                    visible: root.job.env.kind === "local" && root.job.sessionId !== ""
+                    visible: root.job?.env.kind === "local" && root.job?.sessionId !== ""
                     text: "Open in terminal"
                     look: "primary"
                     onClicked: Agents.openInTerminal(root.job)

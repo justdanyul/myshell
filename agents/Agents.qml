@@ -13,7 +13,7 @@ Singleton {
     readonly property string claude: home + "/.local/bin/claude"
     readonly property string terminal: "ghostty"
 
-    property bool open: false        // the window; polling only runs while it is open
+    property bool open: false        // the window
     property string view: "inbox"   // inbox | processes | new
     property double now: Date.now()
     property int nextUid: 1
@@ -23,6 +23,7 @@ Singleton {
     property var children: ({})      // pid -> [proc]
     property var ticks: ({})         // pid -> CPU ticks at the last poll
     property double polledAt: 0
+    property var waitingSince: ({})  // sessionId -> when a session of another app was first seen waiting
     property var limits: null        // { five_hour, seven_day: { utilization, resetsAt } }, known once a job has run
     property var projects: []        // folders claude has been used in
     property var sshHosts: []        // [{ name, kind: "ssh", host, dir }] from agents.json
@@ -79,15 +80,24 @@ Singleton {
             for (const p of job.pending) {
                 const ask = p.tool === "AskUserQuestion";
                 out.push({
-                    key: p.id, job: job, request: p, kind: ask ? "ask" : "perm", at: p.at,
+                    key: p.id, job: job, name: job.name, request: p, kind: ask ? "ask" : "perm", at: p.at,
                     title: ask ? (p.input.questions?.[0]?.question ?? "A question")
                         : p.tool === "Bash" ? "Run a command?" : `Use ${p.tool}?`
                 });
             }
             if (job.status === "done" || job.status === "failed")
                 out.push({
-                    key: "done" + job.uid, job: job, kind: job.status, at: job.changedAt,
+                    key: "done" + job.uid, job: job, name: job.name, kind: job.status, at: job.changedAt,
                     title: job.status === "done" ? "Finished" : "Stopped with an error"
+                });
+        }
+        // Sessions of other apps (Claude Desktop, a terminal) stuck on a prompt. The CLI only
+        // says that they wait, not for what, so these cannot be answered from here.
+        for (const session of sessions) {
+            if (session.status === "waiting" && !jobs.some(j => j.sessionId === session.sessionId))
+                out.push({
+                    key: "w" + session.sessionId, job: null, name: session.name || tilde(session.cwd), kind: "waiting",
+                    at: waitingSince[session.sessionId] ?? now, title: "Waiting: " + (session.waitingFor || "needs you")
                 });
         }
         return out;
@@ -126,6 +136,12 @@ Singleton {
         } catch (e) {
             sessions = [];
         }
+        const since = {};
+        for (const s of sessions) {
+            if (s.status === "waiting")
+                since[s.sessionId] = waitingSince[s.sessionId] ?? Date.now();
+        }
+        waitingSince = since;
 
         const seconds = (Date.now() - polledAt) / 1000, newTicks = {};
         for (const line of (stat || "").split("\n")) {
@@ -172,8 +188,9 @@ Singleton {
     }
 
     Timer {
-        interval: 3000
-        running: root.open
+        // Slower while the window is closed: then only the bar's count depends on it.
+        interval: root.open ? 3000 : 5000
+        running: true
         repeat: true
         triggeredOnStart: true
         onTriggered: poll.running = true

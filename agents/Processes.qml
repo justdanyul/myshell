@@ -32,7 +32,8 @@ ColumnLayout {
             return r.job.status === "waiting" ? "Waiting for you" : r.job.status === "working" ? r.job.activity
                 : r.job.status === "done" ? "Finished" : "Stopped";
         if (r.session)
-            return (r.session.status === "busy" ? "Working" : "Idle") + " in " + Agents.tilde(r.session.cwd);
+            return r.session.status === "waiting" ? "Waiting: " + (r.session.waitingFor || "needs you")
+                : (r.session.status === "busy" ? "Working" : "Idle") + " in " + Agents.tilde(r.session.cwd);
         return r.sub ? r.sub.kind : "pid " + r.proc.pid;
     }
 
@@ -40,7 +41,7 @@ ColumnLayout {
         if (r.job)
             return ({ waiting: Theme.pink, working: Theme.cyan, done: Theme.green, failed: Theme.hot })[r.job.status];
         if (r.session)
-            return r.session.status === "busy" ? Theme.cyan : "transparent";
+            return r.session.status === "waiting" ? Theme.pink : r.session.status === "busy" ? Theme.cyan : "transparent";
         return r.sub || r.proc.cpu > 0 ? Theme.cyan : "transparent";
     }
 
@@ -172,7 +173,7 @@ ColumnLayout {
                                 text: root.note(row.modelData)
                                 elide: Text.ElideRight
                                 maximumLineCount: 1
-                                color: row.modelData.job?.status === "waiting" ? Theme.waitingText : Theme.muted
+                                color: (row.modelData.job ?? row.modelData.session)?.status === "waiting" ? Theme.waitingText : Theme.muted
                             }
                         }
 
