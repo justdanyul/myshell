@@ -50,6 +50,22 @@ Singleton {
     readonly property int workspaceCurrentWidth: 44
     readonly property int trayButtonSize: 28
 
+    // Settings
+    readonly property color hot: "#ff8a8a"
+    readonly property color hotText: "#ffb3b3"
+    readonly property color hotSurface: "#5c2e3a"
+    readonly property int warmAt: 70                 // °C
+    readonly property int hotAt: 85
+    readonly property int settingsWidth: 416
+    readonly property int settingsPadding: 20
+    readonly property int settingsGap: 16            // between sections
+    readonly property int settingsTileGap: 8
+    readonly property int settingsTileHeight: 140
+    readonly property int settingsTileRadius: 18
+    readonly property int settingsToggleHeight: 60
+    readonly property int settingsSliderHeight: 48
+    readonly property int settingsButtonSize: 44
+
     // Launcher
     readonly property int launcherWidth: 680
     readonly property int launcherHeaderHeight: 64

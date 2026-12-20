@@ -1,13 +1,14 @@
 import Quickshell
+import Quickshell.Hyprland
+import Quickshell.Wayland
 import QtQuick
 import qs
+import qs.settings
 
 PanelWindow {
     id: bar
 
-    // Nothing listens to these yet: the settings popup and caffeinate come later.
     property bool settingsOpen: false
-    property bool caffeinate: false
 
     anchors {
         top: true
@@ -38,8 +39,28 @@ PanelWindow {
         Volume {}
         SettingsButton {
             open: bar.settingsOpen
-            caffeinate: bar.caffeinate
+            caffeinate: Controls.caffeinate
             onClicked: bar.settingsOpen = !bar.settingsOpen
         }
+    }
+
+    SettingsPopup {
+        id: popup
+        screen: bar.screen
+        visible: bar.settingsOpen
+        onCloseRequested: bar.settingsOpen = false
+    }
+
+    // Clicking anywhere outside the popup and the bar closes the popup.
+    HyprlandFocusGrab {
+        windows: [popup, bar]
+        active: bar.settingsOpen
+        onCleared: bar.settingsOpen = false
+    }
+
+    // Caffeinate: an idle inhibitor needs a mapped window, and the bar always is.
+    IdleInhibitor {
+        window: bar
+        enabled: Controls.caffeinate
     }
 }
