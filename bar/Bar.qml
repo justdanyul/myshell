@@ -5,27 +5,41 @@ import qs
 PanelWindow {
     id: bar
 
+    // Nothing listens to these yet: the settings popup and caffeinate come later.
+    property bool settingsOpen: false
+    property bool caffeinate: false
+
     anchors {
         top: true
         left: true
         right: true
     }
-    implicitHeight: Theme.barHeight
-    color: Theme.background
+    margins {
+        top: Theme.barMarginTop
+        left: Theme.barMarginSide
+        right: Theme.barMarginSide
+    }
+    implicitHeight: Theme.pillHeight
+    color: "transparent"
 
     Workspaces {
         anchors.left: parent.left
-        anchors.leftMargin: Theme.padding
-        anchors.verticalCenter: parent.verticalCenter
     }
 
     Clock {
-        anchors.centerIn: parent
+        anchors.horizontalCenter: parent.horizontalCenter
     }
 
-    Tray {
+    Row {
         anchors.right: parent.right
-        anchors.rightMargin: Theme.padding
-        anchors.verticalCenter: parent.verticalCenter
+        spacing: Theme.barGap
+
+        Tray {}
+        Volume {}
+        SettingsButton {
+            open: bar.settingsOpen
+            caffeinate: bar.caffeinate
+            onClicked: bar.settingsOpen = !bar.settingsOpen
+        }
     }
 }

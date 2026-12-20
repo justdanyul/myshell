@@ -2,34 +2,46 @@ import Quickshell.Hyprland
 import QtQuick
 import qs
 
-Row {
-    spacing: Theme.spacing / 2
+Pill {
+    implicitWidth: row.width + 8
 
-    Repeater {
-        // Named and special workspaces have negative ids; show numbered ones only.
-        model: Hyprland.workspaces.values.filter(ws => ws.id > 0)
+    Row {
+        id: row
+        anchors.centerIn: parent
+        spacing: 4
 
-        Rectangle {
-            id: pill
-            required property HyprlandWorkspace modelData
+        Repeater {
+            model: 9
 
-            width: Theme.barHeight - 6
-            height: Theme.barHeight - 8
-            radius: Theme.radius
-            color: modelData.focused ? Theme.purple : modelData.active ? Theme.currentLine : "transparent"
+            Rectangle {
+                id: button
+                required property int index
+                readonly property int wsId: index + 1
+                readonly property bool current: Hyprland.focusedWorkspace?.id === wsId
+                // Hyprland only keeps a workspace around while it has windows or is shown.
+                readonly property bool occupied: Hyprland.workspaces.values.some(ws => ws.id === wsId)
 
-            Text {
-                anchors.centerIn: parent
-                text: pill.modelData.id
-                font.family: Theme.fontFamily
-                font.pixelSize: Theme.fontSize
-                font.bold: pill.modelData.focused
-                color: pill.modelData.focused ? Theme.background : pill.modelData.urgent ? Theme.red : Theme.foreground
-            }
+                width: current ? Theme.workspaceCurrentWidth : Theme.workspaceSize
+                height: Theme.workspaceSize
+                radius: height / 2
+                color: current ? Theme.accent : occupied ? Theme.currentLine : "transparent"
 
-            MouseArea {
-                anchors.fill: parent
-                onClicked: pill.modelData.activate()
+                Text {
+                    anchors.centerIn: parent
+                    text: button.wsId
+                    font.family: Theme.fontDisplay
+                    font.pixelSize: Theme.fontSize
+                    font.weight: Font.DemiBold
+                    color: button.current ? Theme.onAccent : button.occupied ? Theme.foreground : Theme.dim
+                }
+
+                MouseArea {
+                    anchors.fill: parent
+                    // Not HyprlandWorkspace.activate(): empty workspaces have no object.
+                    onClicked: Hyprland.dispatch(Hyprland.usingLua
+                        ? `hl.dsp.focus({ workspace = ${button.wsId} })`
+                        : `workspace ${button.wsId}`)
+                }
             }
         }
     }

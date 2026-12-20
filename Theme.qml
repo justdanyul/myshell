@@ -18,12 +18,51 @@ Singleton {
     readonly property color red: "#ff5555"
     readonly property color yellow: "#f1fa8c"
 
-    readonly property string fontFamily: "monospace"
+    // Roles
+    readonly property color surface: "#21222c"        // pills and panels
+    readonly property color surfaceRaised: "#343746"  // buttons and tiles on a surface
+    readonly property color selected: "#525680"       // selected row or tab
+    readonly property color accent: purple
+    readonly property color onAccent: surface         // text on an accent fill
+    readonly property color muted: "#b4b9d6"          // secondary text
+    readonly property color mutedBright: "#c8cce2"
+    readonly property color dim: "#969cc0"            // empty workspace numbers
+    readonly property color matchText: "#d9c2ff"      // matched search characters
+
+    // Fonts; Qt falls back to Noto Sans / the system monospace if these are missing.
+    readonly property string fontDisplay: "Red Hat Display"
+    readonly property string fontText: "Red Hat Text"
+    readonly property string fontMono: "Red Hat Mono"
     readonly property int fontSize: 13
 
-    readonly property int barHeight: 28
-    readonly property int spacing: 8
-    readonly property int padding: 10
-    readonly property int radius: 6
+    // Shared shape
+    readonly property int pillHeight: 32
+    readonly property int pillRadius: 16
+    readonly property int panelRadius: 28
     readonly property int iconSize: 16
+
+    // Bar
+    readonly property int barMarginTop: 8
+    readonly property int barMarginSide: 12
+    readonly property int barGap: 8              // between pills
+    readonly property int barClockSize: 15
+    readonly property int workspaceSize: 24
+    readonly property int workspaceCurrentWidth: 44
+    readonly property int trayButtonSize: 28
+
+    // Launcher
+    readonly property int launcherWidth: 680
+    readonly property int launcherHeaderHeight: 64
+    readonly property int launcherFooterHeight: 44
+    readonly property int launcherRows: 8            // rows visible at once
+    readonly property int launcherRowHeight: 44
+    readonly property int launcherRowRadius: 14
+    readonly property int launcherRowIcon: 28
+    readonly property int launcherListPadding: 8
+    readonly property int launcherQuerySize: 17
+    readonly property int launcherNameSize: 15
+    readonly property int launcherPathSize: 14       // mono paths and the empty note
+    readonly property int launcherFootSize: 12
+    readonly property int launcherKeySize: 11        // key caps in the footer
+    readonly property int launcherKeyRadius: 6
 }
