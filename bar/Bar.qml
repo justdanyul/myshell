@@ -24,6 +24,18 @@ PanelWindow {
     }
     implicitHeight: Theme.pillHeight
     color: "transparent"
+    visible: Controls.barVisible
+
+    // Opening the agents window brings a hidden bar back; the launcher does not.
+    Connections {
+        target: Agents
+        function onOpenChanged() {
+            if (Agents.open)
+                Controls.barVisible = true;
+        }
+    }
+
+    onVisibleChanged: if (!visible) settingsOpen = false
 
     Workspaces {
         anchors.left: parent.left

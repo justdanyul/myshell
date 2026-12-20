@@ -9,6 +9,7 @@ Singleton {
     id: root
 
     property bool caffeinate: false   // the bar holds the idle inhibitor
+    property bool barVisible: true
     property bool dnd: false
     property var notes: []            // [{ id, title, body }], newest first
 
@@ -21,6 +22,13 @@ Singleton {
     function setDnd(on) { dunst("set-paused " + (on ? "true" : "false")); }
     function dismiss(id) { dunst("history-rm " + Number(id)); }
     function clear() { dunst("history-clear"); }
+
+    // qs -c myshell ipc call bar toggle
+    IpcHandler {
+        target: "bar"
+
+        function toggle(): void { root.barVisible = !root.barVisible; }
+    }
 
     Process {
         id: reader
