@@ -35,6 +35,10 @@ PanelWindow {
         anchors.margins: Theme.settingsPadding
         contentHeight: column.implicitHeight
         clip: true
+        // Holds key focus when no text field does, and gets Tab from the one-line fields.
+        focus: true
+        Keys.onTabPressed: Agents.cycleView(1)
+        Keys.onBacktabPressed: Agents.cycleView(-1)
 
         ColumnLayout {
             id: column

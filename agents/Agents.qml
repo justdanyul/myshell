@@ -73,6 +73,12 @@ Singleton {
         `, "sh", session.sessionId, verb]);
     }
 
+    // Tab and Shift+Tab step through the views.
+    function cycleView(step) {
+        const views = ["inbox", "processes", "new"];
+        view = views[(views.indexOf(view) + step + views.length) % views.length];
+    }
+
     function duration(seconds) {
         return seconds < 60 ? Math.max(0, Math.round(seconds)) + " s"
             : seconds < 3600 ? Math.round(seconds / 60) + " min"

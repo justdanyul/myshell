@@ -171,6 +171,9 @@ ColumnLayout {
                     font.pixelSize: 15
                     color: Theme.foreground
                     selectionColor: Theme.selected
+                    // Tab would otherwise type a tab character here.
+                    Keys.onTabPressed: Agents.cycleView(1)
+                    Keys.onBacktabPressed: Agents.cycleView(-1)
                     // Enter starts the job; Shift+Enter adds a line.
                     Keys.onReturnPressed: event => {
                         if (event.modifiers & Qt.ShiftModifier)
