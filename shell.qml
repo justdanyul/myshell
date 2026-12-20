@@ -1,3 +1,4 @@
+//@ pragma UseQApplication
 //@ pragma IconTheme Adwaita
 import Quickshell
 import qs.bar
