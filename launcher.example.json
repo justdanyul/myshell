@@ -1,0 +1,52 @@
+[
+  {
+    "name": "Obsidian", "icon": "obsidian",
+    "items": [
+      { "name": "Work", "icon": "x-office-document",
+        "run": "xdg-open 'obsidian://search?vault=Notes&query=path:Work'" },
+      { "name": "Projects", "icon": "folder-projects",
+        "run": "xdg-open 'obsidian://search?vault=Notes&query=path:Projects'" },
+      { "name": "Recipes", "icon": "x-office-document",
+        "run": "xdg-open 'obsidian://search?vault=Notes&query=path:Recipes'" },
+      { "name": "Reading", "icon": "user-bookmarks",
+        "run": "xdg-open 'obsidian://search?vault=Notes&query=path:Reading'" },
+      { "name": "Today", "icon": "x-office-calendar", "run": "xdg-open 'obsidian://daily?vault=Notes'" }
+    ]
+  },
+  {
+    "name": "Smart home", "icon": "user-home",
+    "items": [
+      { "name": "Living room lights", "icon": "preferences-desktop-display",
+        "run": "hass-cli service call light.toggle --arguments entity_id=light.living_room" },
+      { "name": "Desk lamp", "icon": "preferences-desktop-display",
+        "run": "hass-cli service call light.toggle --arguments entity_id=light.desk" },
+      { "name": "Coffee machine", "icon": "application-x-executable",
+        "run": "hass-cli service call switch.toggle --arguments entity_id=switch.coffee" },
+      {
+        "name": "Scenes", "icon": "folder-videos",
+        "items": [
+          { "name": "Film night", "icon": "video-x-generic",
+            "run": "hass-cli service call scene.turn_on --arguments entity_id=scene.film" },
+          { "name": "Good night", "icon": "weather-clear-night",
+            "run": "hass-cli service call scene.turn_on --arguments entity_id=scene.night" }
+        ]
+      },
+      {
+        "name": "Heating", "icon": "folder",
+        "items": [
+          { "name": "Warmer, 21°", "icon": "text-x-script", "run": "hass-cli service call script.heat_21" },
+          { "name": "Eco, 17°", "icon": "text-x-script", "run": "hass-cli service call script.heat_17" }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Projects", "icon": "folder-projects",
+    "items": [
+      { "name": "hypr-shell", "icon": "text-x-script", "run": "code ~/code/hypr-shell" },
+      { "name": "photo-index", "icon": "image-x-generic", "run": "code ~/code/photo-index" },
+      { "name": "invoice-api", "icon": "x-office-spreadsheet", "run": "code ~/code/invoice-api" },
+      { "name": "docs-site", "icon": "text-html", "run": "code ~/code/docs-site" }
+    ]
+  }
+]

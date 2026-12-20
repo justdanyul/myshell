@@ -1,5 +1,7 @@
+//@ pragma IconTheme Adwaita
 import Quickshell
 import qs.bar
+import qs.launcher
 
 // Entry point: only wires things together.
 ShellRoot {
@@ -11,4 +13,6 @@ ShellRoot {
             screen: modelData
         }
     }
+
+    Launcher {}
 }
