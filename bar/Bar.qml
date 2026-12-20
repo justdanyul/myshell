@@ -3,11 +3,13 @@ import Quickshell.Hyprland
 import Quickshell.Wayland
 import QtQuick
 import qs
+import qs.agents
 import qs.settings
 
 PanelWindow {
     id: bar
 
+    // At most one of the two popups is open.
     property bool settingsOpen: false
 
     anchors {
@@ -37,10 +39,20 @@ PanelWindow {
 
         Tray {}
         Volume {}
+        AgentsButton {
+            open: Agents.open
+            onClicked: {
+                bar.settingsOpen = false;
+                Agents.open = !Agents.open;
+            }
+        }
         SettingsButton {
             open: bar.settingsOpen
             caffeinate: Controls.caffeinate
-            onClicked: bar.settingsOpen = !bar.settingsOpen
+            onClicked: {
+                Agents.open = false;
+                bar.settingsOpen = !bar.settingsOpen;
+            }
         }
     }
 
@@ -51,16 +63,26 @@ PanelWindow {
         onCloseRequested: bar.settingsOpen = false
     }
 
-    // Clicking anywhere outside the popup and the bar closes the popup.
-    HyprlandFocusGrab {
-        windows: [popup, bar]
-        active: bar.settingsOpen
-        onCleared: bar.settingsOpen = false
+    AgentsPopup {
+        id: agents
+        screen: bar.screen
+        visible: Agents.open
     }
 
-    // Caffeinate: an idle inhibitor needs a mapped window, and the bar always is.
+    // Clicking anywhere outside the popups and the bar closes them.
+    HyprlandFocusGrab {
+        windows: [popup, agents, bar]
+        active: bar.settingsOpen || Agents.open
+        onCleared: {
+            bar.settingsOpen = false;
+            Agents.open = false;
+        }
+    }
+
+    // Caffeinate, and while a hosted job is working: an idle inhibitor needs a mapped
+    // window, and the bar always is.
     IdleInhibitor {
         window: bar
-        enabled: Controls.caffeinate
+        enabled: Controls.caffeinate || Agents.busy
     }
 }

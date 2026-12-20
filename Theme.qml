@@ -66,6 +66,14 @@ Singleton {
     readonly property int settingsSliderHeight: 48
     readonly property int settingsButtonSize: 44
 
+    // Agents
+    readonly property color softText: "#d5d8ea"      // body text on raised surfaces
+    readonly property color waitingText: "#ff9bd3"
+    readonly property color dangerText: "#ffd0d0"
+    readonly property int agentsWidth: 560
+    readonly property int agentsButtonHeight: 40
+    readonly property int agentsRowHeight: 44
+
     // Launcher
     readonly property int launcherWidth: 680
     readonly property int launcherHeaderHeight: 64
