@@ -138,6 +138,58 @@ PanelWindow {
                 visible: Agents.view === "new"
                 onStarted: Agents.view = "inbox"
             }
+
+            // Usage limits, as last reported by a job.
+            RowLayout {
+                visible: Agents.limits !== null
+                spacing: 20
+                uniformCellSizes: true
+
+                Repeater {
+                    model: [
+                        { key: "five_hour", label: "5-hour limit", format: "HH:mm" },
+                        { key: "seven_day", label: "Weekly limit", format: "ddd" }
+                    ]
+
+                    ColumnLayout {
+                        id: limit
+                        required property var modelData
+                        readonly property var info: Agents.limits?.[modelData.key] ?? null
+
+                        Layout.fillWidth: true
+                        visible: info !== null
+                        spacing: 6
+
+                        RowLayout {
+                            T {
+                                Layout.fillWidth: true
+                                text: limit.modelData.label
+                                font.pixelSize: 12
+                                color: Theme.muted
+                            }
+                            T {
+                                text: limit.info ? `${Math.round(limit.info.utilization * 100)}%, resets ${Qt.formatDateTime(new Date(limit.info.resetsAt * 1000), limit.modelData.format)}` : ""
+                                font.pixelSize: 12
+                                color: Theme.muted
+                            }
+                        }
+
+                        Rectangle {
+                            Layout.fillWidth: true
+                            implicitHeight: 4
+                            radius: 2
+                            color: Theme.currentLine
+
+                            Rectangle {
+                                width: parent.width * Math.min(1, limit.info?.utilization ?? 0)
+                                height: 4
+                                radius: 2
+                                color: Theme.accent
+                            }
+                        }
+                    }
+                }
+            }
         }
     }
 }

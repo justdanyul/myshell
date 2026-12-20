@@ -96,6 +96,8 @@ Scope {
         } else if (m.type === "user" && Array.isArray(m.message.content)) {
             const finished = m.message.content.filter(b => b.type === "tool_result").map(b => b.tool_use_id);
             subs = subs.filter(s => !finished.includes(s.id));
+        } else if (m.type === "rate_limit_event") {
+            Agents.limits = m.rate_limit_info.unifiedWindows ?? Agents.limits;
         } else if (m.type === "result") {
             result = m.result || "";
             status = m.is_error ? "failed" : "done";

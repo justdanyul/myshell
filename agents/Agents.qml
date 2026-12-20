@@ -23,6 +23,7 @@ Singleton {
     property var children: ({})      // pid -> [proc]
     property var ticks: ({})         // pid -> CPU ticks at the last poll
     property double polledAt: 0
+    property var limits: null        // { five_hour, seven_day: { utilization, resetsAt } }, known once a job has run
     property var projects: []        // folders claude has been used in
     property var sshHosts: []        // [{ name, kind: "ssh", host, dir }] from agents.json
 
