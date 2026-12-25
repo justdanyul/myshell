@@ -3,6 +3,7 @@
 import Quickshell
 import qs.bar
 import qs.launcher
+import qs.settings
 
 // Entry point: only wires things together.
 ShellRoot {
@@ -16,4 +17,5 @@ ShellRoot {
     }
 
     Launcher {}
+    Caffeine {}
 }

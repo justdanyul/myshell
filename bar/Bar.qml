@@ -90,11 +90,4 @@ PanelWindow {
             Agents.open = false;
         }
     }
-
-    // Caffeinate, and while a hosted job is working: an idle inhibitor needs a mapped
-    // window, and the bar always is.
-    IdleInhibitor {
-        window: bar
-        enabled: Controls.caffeinate || Agents.busy
-    }
 }
