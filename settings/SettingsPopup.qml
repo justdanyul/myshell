@@ -81,8 +81,15 @@ PanelWindow {
                 icon: "M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M9.5 12a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0"
                 onClicked: {
                     root.closeRequested();
-                    // Select a region; the image goes to the clipboard.
-                    Quickshell.execDetached(["sh", "-c", "slurp | grim -g - - | wl-copy --type image/png"]);
+                    // Select a region; the image is saved to ~/Pictures/Screenshots and copied.
+                    // Cancelling the selection (Escape) saves nothing.
+                    Quickshell.execDetached(["sh", "-c", `
+                        d="$HOME/Pictures/Screenshots"
+                        g=$(slurp) || exit
+                        mkdir -p "$d"
+                        f="$d/$(date +%Y-%m-%d_%H-%M-%S).png"
+                        grim -g "$g" "$f" && wl-copy --type image/png < "$f"
+                    `]);
                 }
             }
 
