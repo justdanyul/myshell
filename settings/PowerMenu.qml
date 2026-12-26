@@ -50,7 +50,7 @@ RowLayout {
                     font.family: Theme.fontText
                     font.pixelSize: 12
                     font.weight: Font.Medium
-                    color: Theme.foreground
+                    color: Theme.text
                 }
             }
 

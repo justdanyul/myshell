@@ -6,7 +6,7 @@ Pill {
 
     property bool open: false
     property bool caffeinate: false
-    readonly property color iconColor: open ? Theme.onAccent : Theme.foreground
+    readonly property color iconColor: open ? Theme.onAccent : Theme.text
 
     signal clicked
 

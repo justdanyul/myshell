@@ -30,7 +30,7 @@ Pill {
                 width: current ? Theme.workspaceCurrentWidth : Theme.workspaceSize
                 height: Theme.workspaceSize
                 radius: height / 2
-                color: current ? Theme.accent : occupied ? Theme.currentLine : "transparent"
+                color: current ? Theme.accent : occupied ? Theme.surface1 : "transparent"
 
                 Text {
                     anchors.centerIn: parent
@@ -38,7 +38,7 @@ Pill {
                     font.family: Theme.fontDisplay
                     font.pixelSize: Theme.fontSize
                     font.weight: Font.DemiBold
-                    color: button.current ? Theme.onAccent : button.occupied ? Theme.foreground : Theme.dim
+                    color: button.current ? Theme.onAccent : button.occupied ? Theme.text : Theme.dim
                 }
 
                 MouseArea {

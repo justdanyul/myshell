@@ -12,8 +12,8 @@ PanelWindow {
 
     function tempLook(value) {
         return value >= Theme.hotAt ? { note: "Hot", line: Theme.hot, noteColor: Theme.hotText, tile: Theme.hotSurface }
-            : value >= Theme.warmAt ? { note: "Warm", line: Theme.orange, noteColor: Theme.orange, tile: Theme.surfaceRaised }
-            : { note: "", line: Theme.cyan, noteColor: Theme.muted, tile: Theme.surfaceRaised };
+            : value >= Theme.warmAt ? { note: "Warm", line: Theme.peach, noteColor: Theme.peach, tile: Theme.surfaceRaised }
+            : { note: "", line: Theme.sky, noteColor: Theme.muted, tile: Theme.surfaceRaised };
     }
 
     anchors {
@@ -65,7 +65,7 @@ PanelWindow {
                     font.family: Theme.fontDisplay
                     font.pixelSize: 34
                     font.weight: Font.Bold
-                    color: Theme.foreground
+                    color: Theme.text
                 }
 
                 Text {
@@ -189,7 +189,7 @@ PanelWindow {
                 width: Math.max(parent.height, parent.width * (Audio.muted ? 0 : Audio.percent) / 100)
                 height: parent.height
                 radius: height / 2
-                color: Theme.comment
+                color: Theme.overlay0
             }
 
             Icon {
@@ -208,7 +208,7 @@ PanelWindow {
                 font.family: Theme.fontDisplay
                 font.pixelSize: 14
                 font.weight: Font.DemiBold
-                color: Theme.foreground
+                color: Theme.text
             }
 
             MouseArea {
@@ -230,7 +230,7 @@ PanelWindow {
                     font.family: Theme.fontDisplay
                     font.pixelSize: 16
                     font.weight: Font.DemiBold
-                    color: Theme.foreground
+                    color: Theme.text
                 }
 
                 Pill {
@@ -245,7 +245,7 @@ PanelWindow {
                         font.family: Theme.fontText
                         font.pixelSize: Theme.fontSize
                         font.weight: Font.Medium
-                        color: Theme.foreground
+                        color: Theme.text
                     }
 
                     MouseArea {
@@ -282,7 +282,7 @@ PanelWindow {
                             font.family: Theme.fontText
                             font.pixelSize: 14
                             font.weight: Font.DemiBold
-                            color: Theme.foreground
+                            color: Theme.text
                         }
 
                         Text {

@@ -11,7 +11,7 @@ Rectangle {
     property string status
     property string icon
 
-    readonly property color ink: on ? Theme.onAccent : Theme.foreground
+    readonly property color ink: on ? Theme.onAccent : Theme.text
 
     signal clicked
 

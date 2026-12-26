@@ -240,7 +240,7 @@ PanelWindow {
             id: tabLabel
             anchors.centerIn: parent
             text: button.label
-            color: button.on ? Theme.foreground : Theme.muted
+            color: button.on ? Theme.text : Theme.muted
             font.family: Theme.fontText
             font.pixelSize: Theme.fontSize
             font.weight: Font.DemiBold
@@ -298,7 +298,7 @@ PanelWindow {
                             id: crumbLabel
                             anchors.centerIn: parent
                             text: crumb.modelData
-                            color: Theme.foreground
+                            color: Theme.text
                             font.family: Theme.fontText
                             font.pixelSize: Theme.fontSize
                             font.weight: Font.DemiBold
@@ -321,9 +321,9 @@ PanelWindow {
                     Layout.fillWidth: true
                     clip: true
                     focus: true
-                    color: Theme.foreground
-                    selectionColor: Theme.comment
-                    selectedTextColor: Theme.foreground
+                    color: Theme.text
+                    selectionColor: Theme.overlay0
+                    selectedTextColor: Theme.text
                     font.family: Theme.fontText
                     font.pixelSize: Theme.launcherQuerySize
                     font.weight: Font.Medium
@@ -399,7 +399,7 @@ PanelWindow {
                     width: 3
                     height: track * list.visibleArea.heightRatio
                     radius: 2
-                    color: Theme.comment
+                    color: Theme.overlay0
                 }
             }
 

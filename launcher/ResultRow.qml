@@ -31,7 +31,7 @@ Rectangle {
             Layout.fillWidth: true
             textFormat: Text.StyledText
             text: Fuzzy.markup(root.row.text, root.row.dim, root.row.hit,
-                               "" + Theme.foreground, "" + Theme.muted, "" + Theme.matchText)
+                               "" + Theme.text, "" + Theme.muted, "" + Theme.matchText)
             elide: root.row.mono ? Text.ElideLeft : Text.ElideRight  // keep the file name in view
             font.family: root.row.mono ? Theme.fontMono : Theme.fontText
             font.pixelSize: root.row.mono ? Theme.launcherPathSize : Theme.launcherNameSize
@@ -43,7 +43,7 @@ Rectangle {
             visible: text !== ""
             text: root.row.side
             elide: Text.ElideRight
-            color: root.selected ? Theme.foreground : Theme.muted
+            color: root.selected ? Theme.text : Theme.muted
             font.family: Theme.fontText
             font.pixelSize: Theme.fontSize
         }
@@ -51,7 +51,7 @@ Rectangle {
         Glyph {
             visible: !!root.row.folder
             path: "M9 6l6 6-6 6"
-            color: root.selected ? Theme.foreground : Theme.muted
+            color: root.selected ? Theme.text : Theme.muted
             size: Theme.iconSize
         }
     }

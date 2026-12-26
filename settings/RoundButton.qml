@@ -21,7 +21,7 @@ Rectangle {
         width: 20
         height: 20
         path: root.icon
-        color: root.active ? Theme.onAccent : Theme.foreground
+        color: root.active ? Theme.onAccent : Theme.text
     }
 
     MouseArea {

@@ -48,7 +48,7 @@ ColumnLayout {
             font.family: Theme.fontDisplay
             font.pixelSize: 16
             font.weight: Font.DemiBold
-            color: Theme.foreground
+            color: Theme.text
         }
 
         T {
@@ -92,7 +92,7 @@ ColumnLayout {
                                 width: 8
                                 height: 8
                                 radius: 4
-                                color: entry.modelData.status === "waiting" ? Theme.pink : Theme.cyan
+                                color: entry.modelData.status === "waiting" ? Theme.pink : Theme.sky
                             }
 
                             Column {
@@ -153,7 +153,7 @@ ColumnLayout {
                                         text: modelData.kind
                                         elide: Text.ElideRight
                                         font.weight: Font.Medium
-                                        color: Theme.cyan
+                                        color: Theme.sky
                                     }
 
                                     T {

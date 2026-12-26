@@ -1,6 +1,6 @@
 # myshell
 
-A minimal desktop shell for Hyprland, built with [Quickshell](https://quickshell.org) in Dracula colours.
+A minimal desktop shell for Hyprland, built with [Quickshell](https://quickshell.org), in Catppuccin Frappé or Dracula colours.
 
 - **Bar:** workspaces, clock, tray, volume, and buttons for the two popups.
 - **Settings popup:** CPU, memory and temperatures, caffeinate, Do not disturb, volume, notifications, screenshot and power menu.
@@ -62,7 +62,8 @@ bind = $mainMod, B, exec, qs -c myshell ipc call bar toggle
 
 - **Launcher shortcuts:** `~/.config/quickshell/launcher.json`, a tree of folders and commands. The installer creates it from [launcher.example.json](launcher.example.json) and never overwrites it.
 - **Agents environments:** optional `~/.config/quickshell/agents.json` to run jobs on other machines over SSH: `{ "ssh": [{ "name": "devbox", "host": "devbox", "dir": "~/code" }] }`.
-- **Look:** colours, fonts and spacing are all in [Theme.qml](Theme.qml). The design uses the Red Hat Display, Text and Mono fonts and falls back to the system font without them.
+- **Theme:** Catppuccin Frappé by default. For Dracula, create `~/.config/quickshell/myshell.json` with `{ "theme": "dracula" }`; the shell switches as soon as you save it.
+- **Look:** colours, fonts and spacing are all in [Theme.qml](Theme.qml), where you can also add a theme of your own. The design uses the Red Hat Display, Text and Mono fonts and falls back to the system font without them.
 
 ## Good to know
 

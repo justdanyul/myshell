@@ -12,7 +12,7 @@ Rectangle {
     implicitHeight: Theme.agentsButtonHeight
     radius: height / 2
     color: Theme.surface
-    border.color: Theme.comment
+    border.color: Theme.overlay0
 
     T {
         anchors.fill: input
@@ -31,7 +31,7 @@ Rectangle {
         clip: true
         font.family: Theme.fontText
         font.pixelSize: Theme.fontSize
-        color: Theme.foreground
+        color: Theme.text
         onAccepted: {
             if (text.trim() === "")
                 return;

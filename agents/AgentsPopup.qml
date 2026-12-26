@@ -111,7 +111,7 @@ PanelWindow {
                                     text: tab.modelData.label
                                     font.pixelSize: 14
                                     font.weight: Font.DemiBold
-                                    color: tab.on ? Theme.foreground : Theme.softText
+                                    color: tab.on ? Theme.text : Theme.softText
                                 }
                             }
 
@@ -182,7 +182,7 @@ PanelWindow {
                             Layout.fillWidth: true
                             implicitHeight: 4
                             radius: 2
-                            color: Theme.currentLine
+                            color: Theme.surface1
 
                             Rectangle {
                                 width: parent.width * Math.min(1, limit.info?.utilization ?? 0)

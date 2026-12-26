@@ -21,7 +21,7 @@ Row {
             id: cap
             anchors.centerIn: parent
             text: root.key
-            color: Theme.foreground
+            color: Theme.text
             font.family: Theme.fontMono
             font.pixelSize: Theme.launcherKeySize
             font.weight: Font.Medium

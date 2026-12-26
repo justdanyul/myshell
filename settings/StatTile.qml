@@ -26,7 +26,7 @@ Rectangle {
         font.family: Theme.fontText
         font.pixelSize: 14
         font.weight: Font.Medium
-        color: Theme.foreground
+        color: Theme.text
     }
 
     Text {
@@ -51,7 +51,7 @@ Rectangle {
             font.family: Theme.fontDisplay
             font.pixelSize: 38
             font.weight: Font.DemiBold
-            color: Theme.foreground
+            color: Theme.text
         }
 
         Text {

@@ -18,7 +18,7 @@ Rectangle {
 
     readonly property var look: ({
         perm: { mark: "!", color: Theme.pink },
-        ask: { mark: "?", color: Theme.orange },
+        ask: { mark: "?", color: Theme.peach },
         done: { mark: "✓", color: Theme.green },
         failed: { mark: "×", color: Theme.hot },
         waiting: { mark: "…", color: Theme.pink }

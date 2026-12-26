@@ -13,7 +13,7 @@ Column {
         font.family: Theme.fontDisplay
         font.pixelSize: 34
         font.weight: Font.Bold
-        color: Theme.foreground
+        color: Theme.text
     }
 
     T {

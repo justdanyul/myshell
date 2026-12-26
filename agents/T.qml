@@ -5,5 +5,5 @@ import qs
 Text {
     font.family: Theme.fontText
     font.pixelSize: Theme.fontSize
-    color: Theme.foreground
+    color: Theme.text
 }

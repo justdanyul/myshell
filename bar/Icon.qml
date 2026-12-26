@@ -7,7 +7,7 @@ Item {
     id: root
 
     property string path
-    property color color: Theme.foreground
+    property color color: Theme.text
 
     implicitWidth: Theme.iconSize
     implicitHeight: Theme.iconSize

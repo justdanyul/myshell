@@ -21,7 +21,7 @@ Pill {
             font.family: Theme.fontDisplay
             font.pixelSize: Theme.barClockSize
             font.weight: Font.Bold
-            color: Theme.foreground
+            color: Theme.text
         }
 
         Text {

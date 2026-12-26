@@ -39,10 +39,10 @@ ColumnLayout {
 
     function dot(r) {
         if (r.job)
-            return ({ waiting: Theme.pink, working: Theme.cyan, done: Theme.green, failed: Theme.hot })[r.job.status];
+            return ({ waiting: Theme.pink, working: Theme.sky, done: Theme.green, failed: Theme.hot })[r.job.status];
         if (r.session)
-            return r.session.status === "waiting" ? Theme.pink : r.session.status === "busy" ? Theme.cyan : "transparent";
-        return r.sub || r.proc.cpu > 0 ? Theme.cyan : "transparent";
+            return r.session.status === "waiting" ? Theme.pink : r.session.status === "busy" ? Theme.sky : "transparent";
+        return r.sub || r.proc.cpu > 0 ? Theme.sky : "transparent";
     }
 
     function age(r) {
@@ -113,7 +113,7 @@ ColumnLayout {
                         visible: row.modelData.depth === 0 && row.index > 0
                         width: parent.width
                         height: 1
-                        color: Theme.currentLine
+                        color: Theme.surface1
                     }
 
                     RowLayout {
@@ -136,7 +136,7 @@ ColumnLayout {
                                         x: 3
                                         width: 2
                                         height: parent.height
-                                        color: Theme.comment
+                                        color: Theme.overlay0
                                     }
                                 }
                             }
@@ -220,7 +220,7 @@ ColumnLayout {
                     font.family: Theme.fontDisplay
                     font.pixelSize: 16
                     font.weight: Font.DemiBold
-                    color: Theme.foreground
+                    color: Theme.text
                 }
 
                 T {

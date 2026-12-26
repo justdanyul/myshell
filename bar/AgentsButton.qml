@@ -24,7 +24,7 @@ Pill {
         Icon {
             anchors.verticalCenter: parent.verticalCenter
             path: "M5 7l5 5-5 5M13 17h6"
-            color: root.lit ? Theme.onAccent : Theme.foreground
+            color: root.lit ? Theme.onAccent : Theme.text
         }
 
         Rectangle {
@@ -41,7 +41,7 @@ Pill {
                 font.family: Theme.fontDisplay
                 font.pixelSize: 12
                 font.weight: Font.Bold
-                color: Theme.foreground
+                color: Theme.text
             }
         }
     }

@@ -74,7 +74,7 @@ ColumnLayout {
         property string icon
         property string title
         property string detail
-        readonly property color ink: on ? Theme.onAccent : Theme.foreground
+        readonly property color ink: on ? Theme.onAccent : Theme.text
         signal clicked
 
         Layout.fillWidth: true
@@ -136,8 +136,8 @@ ColumnLayout {
         Layout.fillWidth: true
         implicitHeight: composer.implicitHeight + 12
         radius: 22
-        color: Theme.background
-        border.color: Theme.comment
+        color: Theme.base
+        border.color: Theme.overlay0
 
         ColumnLayout {
             id: composer
@@ -169,7 +169,7 @@ ColumnLayout {
                     wrapMode: TextEdit.Wrap
                     font.family: Theme.fontText
                     font.pixelSize: 15
-                    color: Theme.foreground
+                    color: Theme.text
                     selectionColor: Theme.selected
                     // Tab would otherwise type a tab character here.
                     Keys.onTabPressed: Agents.cycleView(1)
@@ -212,13 +212,13 @@ ColumnLayout {
                                 Layout.fillWidth: true
                                 Layout.fillHeight: true
                                 radius: 18
-                                color: on ? Theme.currentLine : "transparent"
+                                color: on ? Theme.surface1 : "transparent"
 
                                 T {
                                     anchors.centerIn: parent
                                     text: parent.modelData.label
                                     font.weight: Font.DemiBold
-                                    color: parent.on ? Theme.foreground : Theme.muted
+                                    color: parent.on ? Theme.text : Theme.muted
                                 }
 
                                 MouseArea {
@@ -282,8 +282,8 @@ ColumnLayout {
             visible: root.menu !== ""
             implicitHeight: Math.min(options.length, 6) * 44 + 12
             radius: 18
-            color: Theme.background
-            border.color: Theme.comment
+            color: Theme.base
+            border.color: Theme.overlay0
 
             ListView {
                 anchors.fill: parent
@@ -346,7 +346,7 @@ ColumnLayout {
                 implicitWidth: 36
                 implicitHeight: 20
                 radius: 10
-                color: root.worktree ? Theme.accent : Theme.comment
+                color: root.worktree ? Theme.accent : Theme.overlay0
 
                 Rectangle {
                     x: root.worktree ? 18 : 2
@@ -354,7 +354,7 @@ ColumnLayout {
                     width: 16
                     height: 16
                     radius: 8
-                    color: Theme.foreground
+                    color: Theme.text
                 }
 
                 MouseArea {
@@ -373,7 +373,7 @@ ColumnLayout {
             font.family: Theme.fontDisplay
             font.pixelSize: 16
             font.weight: Font.DemiBold
-            color: Theme.foreground
+            color: Theme.text
         }
 
         RowLayout {
@@ -406,7 +406,7 @@ ColumnLayout {
             font.family: Theme.fontDisplay
             font.pixelSize: 16
             font.weight: Font.DemiBold
-            color: Theme.foreground
+            color: Theme.text
         }
 
         Rectangle {
